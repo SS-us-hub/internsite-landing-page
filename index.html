@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -30,9 +30,9 @@
 
             <!-- DESKTOP LINKS -->
             <ul class="hidden items-center gap-8 font-semibold text-slate-700 md:flex dark:text-slate-200">
-                <li><a href="#home" class="hover:text-emerald-600">Home</a></li>
-                <li><a href="#features" class="hover:text-emerald-600">Features</a></li>
-                <li><a href="#contact" class="hover:text-emerald-600">Contact</a></li>
+                <li><a href="#home" class="nav-link hover:text-emerald-600">Home</a></li>
+                <li><a href="#features" class="nav-link hover:text-emerald-600">Features</a></li>
+                <li><a href="#contact" class="nav-link hover:text-emerald-600">Contact</a></li>
             </ul>
 
             <!-- CTA -->
@@ -79,6 +79,17 @@
             </details>
 
         </nav>
+
+
+
+        <!-- SCROLL PROGRESS INDICATOR -->
+
+        <div class="absolute bottom-0 left-0 h-1 w-full">
+            <div id="scroll-progress" class="h-full w-0 bg-emerald-500">
+            </div>
+        </div>
+
+
     </header>
 
     <main>
@@ -90,7 +101,7 @@
             <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
 
                 <!-- HERO CONTENT -->
-                <div>
+                <div class="reveal">
 
                     <p class="mb-5 text-sm font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400">
                         CREATIVE WEB DEVELOPMENT
@@ -119,7 +130,10 @@
                 </div>
 
                 <!-- HERO ILLUSTRATION -->
-                <div class="rounded-3xl bg-emerald-100/70 p-6 sm:p-10 dark:bg-slate-800 transition-colors duration-300">
+
+                <div
+                    class="reveal rounded-3xl bg-emerald-100/70 p-6 sm:p-10 dark:bg-slate-800 transition-colors duration-300">
+
 
                     <div class="rounded-2xl bg-slate-900 p-4 shadow-2xl">
 
@@ -171,7 +185,7 @@
             <div class="mx-auto max-w-6xl">
 
                 <!-- SECTION HEADING -->
-                <div class="mx-auto mb-14 max-w-2xl text-center">
+                <div class="reveal mx-auto mb-14 max-w-2xl text-center">
 
                     <span
                         class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-sm font-bold tracking-wide text-emerald-700"
@@ -198,155 +212,165 @@
                 <!-- FEATURES GRID -->
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 
+
+
                     <!-- CARD 1: CLEAN CODE -->
-                    <article
-                        class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
+                    <div class="reveal">
 
-                        <!-- GRADIENT REVEAL -->
-                        <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-emerald-600 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
-                        </div>
+                        <article
+                            class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
 
-                        <!-- ICON -->
-                        <div
-                            class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
-                            &lt;/&gt;
-                        </div>
-
-                        <!-- TEXT -->
-                        <div class="mt-auto">
-
-                            <p
-                                class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
-                                01 / DEVELOPMENT
-                            </p>
-
-                            <h3 class="text-2xl font-extrabold tracking-tight">
-                                Clean Code
-                            </h3>
-
-                            <p
-                                class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
-                                Well-structured, maintainable and scalable
-                                code built with modern web development
-                                practices.
-                            </p>
-
-                            <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
-
-                                <span class="text-sm font-semibold text-emerald-200">
-                                    Learn More
-                                </span>
-
-                                <span aria-hidden="true"
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
-                                    ↗
-                                </span>
-
+                            <!-- GRADIENT REVEAL -->
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-emerald-600 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
                             </div>
 
-                        </div>
-                    </article>
+                            <!-- ICON -->
+                            <div
+                                class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
+                                &lt;/&gt;
+                            </div>
+
+                            <!-- TEXT -->
+                            <div class="mt-auto">
+
+                                <p
+                                    class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
+                                    01 / DEVELOPMENT
+                                </p>
+
+                                <h3 class="text-2xl font-extrabold tracking-tight">
+                                    Clean Code
+                                </h3>
+
+                                <p
+                                    class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
+                                    Well-structured, maintainable and scalable
+                                    code built with modern web development
+                                    practices.
+                                </p>
+
+                                <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
+
+                                    <span class="text-sm font-semibold text-emerald-200">
+                                        Learn More
+                                    </span>
+
+                                    <span aria-hidden="true"
+                                        class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
+                                        ↗
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
 
                     <!-- CARD 2: MODERN UI -->
-                    <article
-                        class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
+                    <div class="reveal reveal-delay-1">
+                        <article
+                            class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
 
-                        <!-- GRADIENT REVEAL -->
-                        <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-green-500 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
-                        </div>
-
-                        <!-- ICON -->
-                        <div
-                            class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
-                            ◈
-                        </div>
-
-                        <!-- TEXT -->
-                        <div class="mt-auto">
-
-                            <p
-                                class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
-                                02 / DESIGN
-                            </p>
-
-                            <h3 class="text-2xl font-extrabold tracking-tight">
-                                Modern UI
-                            </h3>
-
-                            <p
-                                class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
-                                Beautiful, intuitive and user-friendly
-                                interfaces designed to make every
-                                interaction feel effortless.
-                            </p>
-
-                            <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
-
-                                <span class="text-sm font-semibold text-emerald-200">
-                                    Learn More
-                                </span>
-
-                                <span aria-hidden="true"
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
-                                    ↗
-                                </span>
-
+                            <!-- GRADIENT REVEAL -->
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-green-500 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
                             </div>
 
-                        </div>
-                    </article>
+                            <!-- ICON -->
+                            <div
+                                class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
+                                ◈
+                            </div>
+
+                            <!-- TEXT -->
+                            <div class="mt-auto">
+
+                                <p
+                                    class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
+                                    02 / DESIGN
+                                </p>
+
+                                <h3 class="text-2xl font-extrabold tracking-tight">
+                                    Modern UI
+                                </h3>
+
+                                <p
+                                    class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
+                                    Beautiful, intuitive and user-friendly
+                                    interfaces designed to make every
+                                    interaction feel effortless.
+                                </p>
+
+                                <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
+
+                                    <span class="text-sm font-semibold text-emerald-200">
+                                        Learn More
+                                    </span>
+
+                                    <span aria-hidden="true"
+                                        class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
+                                        ↗
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
 
                     <!-- CARD 3: FAST & RESPONSIVE -->
-                    <article
-                        class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
+                    <div class="reveal reveal-delay-2">
 
-                        <!-- GRADIENT REVEAL -->
-                        <div aria-hidden="true"
-                            class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-teal-500 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
-                        </div>
+                        <article
+                            class="group relative isolate flex min-h-80 flex-col overflow-hidden rounded-3xl border border-emerald-900/40 bg-[#0b211b] p-8 text-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-3 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-900/20">
 
-                        <!-- ICON -->
-                        <div
-                            class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
-                            ⚡
-                        </div>
-
-                        <!-- TEXT -->
-                        <div class="mt-auto">
-
-                            <p
-                                class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
-                                03 / PERFORMANCE
-                            </p>
-
-                            <h3 class="text-2xl font-extrabold tracking-tight">
-                                Fast &amp; Responsive
-                            </h3>
-
-                            <p
-                                class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
-                                Optimized for speed and built to adapt
-                                smoothly across mobile, tablet and
-                                desktop screens.
-                            </p>
-
-                            <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
-
-                                <span class="text-sm font-semibold text-emerald-200">
-                                    Learn More
-                                </span>
-
-                                <span aria-hidden="true"
-                                    class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
-                                    ↗
-                                </span>
-
+                            <!-- GRADIENT REVEAL -->
+                            <div aria-hidden="true"
+                                class="pointer-events-none absolute inset-0 -z-10 translate-y-full bg-linear-to-t from-teal-500 via-emerald-800 to-[#0b211b] transition-transform duration-700 ease-out group-hover:translate-y-0">
                             </div>
 
-                        </div>
-                    </article>
+                            <!-- ICON -->
+                            <div
+                                class="mb-12 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-3xl font-extrabold text-emerald-300 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:border-emerald-200/40 group-hover:bg-white/15 group-hover:text-white">
+                                ⚡
+                            </div>
+
+                            <!-- TEXT -->
+                            <div class="mt-auto">
+
+                                <p
+                                    class="mb-2 text-xs font-bold tracking-[0.2em] text-emerald-300 transition-colors duration-500 group-hover:text-emerald-100">
+                                    03 / PERFORMANCE
+                                </p>
+
+                                <h3 class="text-2xl font-extrabold tracking-tight">
+                                    Fast &amp; Responsive
+                                </h3>
+
+                                <p
+                                    class="mt-4 leading-7 text-slate-300 transition-colors duration-500 group-hover:text-white/90">
+                                    Optimized for speed and built to adapt
+                                    smoothly across mobile, tablet and
+                                    desktop screens.
+                                </p>
+
+                                <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
+
+                                    <span class="text-sm font-semibold text-emerald-200">
+                                        Learn More
+                                    </span>
+
+                                    <span aria-hidden="true"
+                                        class="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 text-xl text-emerald-200 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:border-white group-hover:bg-white group-hover:text-emerald-700">
+                                        ↗
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        </article>
+                    </div>
 
                 </div>
             </div>
@@ -364,7 +388,7 @@
             class="scroll-mt-24 bg-[#f5faf7] px-5 py-20 sm:px-6 lg:py-28 dark:bg-slate-950 transition-colors duration-300">
 
             <!-- SECTION HEADING -->
-            <div class="mx-auto mb-12 max-w-2xl text-center">
+            <div class="reveal mx-auto mb-12 max-w-2xl text-center">
 
                 <span
                     class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-xs font-extrabold tracking-widest text-emerald-700 dark:bg-slate-800 dark:border-slate-600 dark:text-emerald-400">
@@ -390,8 +414,10 @@
                 class="mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl shadow-emerald-900/10 lg:grid-cols-2 dark:bg-slate-900 dark:border-slate-700">
 
                 <!-- LEFT DARK PANEL -->
+
                 <div
-                    class="relative isolate flex flex-col justify-center overflow-hidden bg-[#053b2c] px-7 py-14 text-white sm:px-10 lg:px-12 lg:py-16">
+                    class="reveal relative isolate flex flex-col justify-center overflow-hidden bg-[#053b2c] px-7 py-14 text-white sm:px-10 lg:px-12 lg:py-16">
+
 
                     <!-- BACKGROUND DECORATIONS -->
                     <div aria-hidden="true"
@@ -504,7 +530,10 @@
 
 
                 <!-- RIGHT CONTACT FORM PANEL -->
-                <div class="flex items-center bg-white px-7 py-14 sm:px-10 lg:px-12 lg:py-16 dark:bg-slate-900 ">
+
+                <div
+                    class="reveal reveal-delay-1 flex items-center bg-white px-7 py-14 sm:px-10 lg:px-12 lg:py-16 dark:bg-slate-900">
+
 
                     <div class="w-full">
 

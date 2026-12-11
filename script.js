@@ -255,3 +255,106 @@ contactForm.addEventListener("input", function () {
     formSuccess.classList.add("hidden");
 
 });
+
+
+
+
+
+
+// SCROLL PROGRESS INDICATOR
+
+const scrollProgress = document.getElementById("scroll-progress");
+
+function updateScrollProgress() {
+
+    const scrollTop = window.scrollY;
+
+    const totalHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress =
+        totalHeight > 0 ? (scrollTop / totalHeight) * 100 : 0;
+
+    scrollProgress.style.width = `${progress}%`;
+}
+
+window.addEventListener("scroll", updateScrollProgress);
+
+window.addEventListener("resize", updateScrollProgress);
+
+updateScrollProgress();
+
+
+
+
+
+// SCROLL SPY - ACTIVE NAVBAR
+
+const spySections = document.querySelectorAll(
+    "#home, #features, #contact"
+);
+
+const navLinks = document.querySelectorAll(".nav-link");
+
+function updateActiveNav() {
+
+    let currentSection = "home";
+
+    spySections.forEach(function (section) {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+
+            currentSection = section.id;
+
+        }
+    });
+
+    navLinks.forEach(function (link) {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + currentSection) {
+
+            link.classList.add("active");
+
+        }
+    });
+}
+
+window.addEventListener("scroll", updateActiveNav);
+
+updateActiveNav();
+
+
+
+
+
+// REPEATED SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver(function (entries) {
+
+    entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+        } else {
+
+            entry.target.classList.remove("visible");
+
+        }
+
+    });
+
+});
+
+revealElements.forEach(function (element) {
+
+    revealObserver.observe(element);
+
+});
