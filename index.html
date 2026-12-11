@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="./output.css">
 </head>
 
-<body class="bg-white text-slate-900">
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-white">
 
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-md">
+    <header
+        class="sticky top-0 z-50 border-b border-emerald-100 bg-white/95 backdrop-blur-md dark:bg-slate-900/95 dark:border-slate-700 dark:text-white transition-colors duration-300">
 
         <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
 
@@ -28,7 +29,7 @@
             </a>
 
             <!-- DESKTOP LINKS -->
-            <ul class="hidden items-center gap-8 font-semibold text-slate-700 md:flex">
+            <ul class="hidden items-center gap-8 font-semibold text-slate-700 md:flex dark:text-slate-200">
                 <li><a href="#home" class="hover:text-emerald-600">Home</a></li>
                 <li><a href="#features" class="hover:text-emerald-600">Features</a></li>
                 <li><a href="#contact" class="hover:text-emerald-600">Contact</a></li>
@@ -40,14 +41,37 @@
                 Let's Talk →
             </a>
 
+
+
+
+            <!-- THEME BUTTON -->
+            <!-- ANIMATED THEME BUTTON -->
+
+            <button id="theme-toggle" type="button" aria-label="Switch to dark mode" class="theme-switch">
+
+                <span class="theme-sun" aria-hidden="true">☀️</span>
+
+                <span class="theme-moon" aria-hidden="true">🌙</span>
+
+                <span class="theme-thumb">
+
+                    <span class="day-scene"></span>
+
+                    <span class="night-scene"></span>
+
+                </span>
+
+            </button>
+
             <!-- MOBILE MENU -->
-            <details class="relative md:hidden">
+            <details id="mobile-menu" class="relative md:hidden">
                 <summary
-                    class="cursor-pointer list-none rounded-lg border border-emerald-200 px-3 py-2 text-emerald-700">
+                    class="cursor-pointer list-none rounded-lg border border-emerald-200 px-3 py-2 text-emerald-700 dark:border-slate-600 dark:bg-slate-800 dark:text-emerald-400">
                     Menu
                 </summary>
 
-                <div class="absolute right-0 top-full mt-3 w-44 rounded-xl bg-white p-4 shadow-xl">
+                <div
+                    class="absolute right-0 top-full mt-3 w-44 rounded-xl bg-white p-4 shadow-xl dark:bg-slate-800 dark:text-slate-200">
                     <a href="#home" class="block py-2">Home</a>
                     <a href="#features" class="block py-2">Features</a>
                     <a href="#contact" class="block py-2">Contact</a>
@@ -60,26 +84,28 @@
     <main>
 
         <!-- SECTION 1: HERO -->
-        <section id="home" class="bg-linear-to-br from-white via-emerald-50 to-teal-50 py-20">
+        <section id="home"
+            class="bg-linear-to-br from-white via-emerald-50 to-teal-50 py-20 dark:bg-none dark:bg-slate-950 transition-colors duration-300">
 
             <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-2">
 
                 <!-- HERO CONTENT -->
                 <div>
 
-                    <p class="mb-5 text-sm font-extrabold tracking-widest text-emerald-700">
+                    <p class="mb-5 text-sm font-extrabold tracking-widest text-emerald-700 dark:text-emerald-400">
                         CREATIVE WEB DEVELOPMENT
                     </p>
 
-                    <h1 class="text-4xl font-extrabold leading-tight text-slate-950 sm:text-5xl lg:text-6xl">
+                    <h1
+                        class="text-4xl font-extrabold leading-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-white">
                         Build Modern
                         <span class="block">Web</span>
-                        <span class="block text-emerald-600">
+                        <span class="block text-emerald-600 dark:text-emerald-400">
                             Experiences.
                         </span>
                     </h1>
 
-                    <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600">
+                    <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600 dark:text-slate-300">
                         We create clean, modern and responsive
                         web experiences using HTML5 and
                         Tailwind CSS.
@@ -93,7 +119,7 @@
                 </div>
 
                 <!-- HERO ILLUSTRATION -->
-                <div class="rounded-3xl bg-emerald-100/70 p-6 sm:p-10">
+                <div class="rounded-3xl bg-emerald-100/70 p-6 sm:p-10 dark:bg-slate-800 transition-colors duration-300">
 
                     <div class="rounded-2xl bg-slate-900 p-4 shadow-2xl">
 
@@ -139,7 +165,8 @@
 
 
         <!-- SECTION 2: FEATURES -->
-        <section id="features" class="scroll-mt-24 bg-[#f7faf8] px-6 py-24">
+        <section id="features"
+            class="scroll-mt-24 bg-[#f7faf8] px-6 py-24 dark:bg-slate-950 transition-colors duration-300">
 
             <div class="mx-auto max-w-6xl">
 
@@ -147,19 +174,20 @@
                 <div class="mx-auto mb-14 max-w-2xl text-center">
 
                     <span
-                        class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-sm font-bold tracking-wide text-emerald-700">
+                        class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-sm font-bold tracking-wide text-emerald-700"
+                        dark:bg-slate-800 dark:border-slate-600 dark:text-emerald-400>
                         <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                         OUR FEATURES
                     </span>
 
-                    <h2 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+                    <h2 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
                         Everything You Need
-                        <span class="block text-emerald-600">
+                        <span class="block text-emerald-600 dark:text-emerald-400">
                             To Build Better.
                         </span>
                     </h2>
 
-                    <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600">
+                    <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
                         We combine clean development, modern interfaces
                         and responsive performance to create websites
                         that look great on every device.
@@ -332,23 +360,24 @@
         <!-- SECTION 3: CONTACT -->
 
         <!-- SECTION 3: CONTACT -->
-        <section id="contact" class="scroll-mt-24 bg-[#f5faf7] px-5 py-20 sm:px-6 lg:py-28">
+        <section id="contact"
+            class="scroll-mt-24 bg-[#f5faf7] px-5 py-20 sm:px-6 lg:py-28 dark:bg-slate-950 transition-colors duration-300">
 
             <!-- SECTION HEADING -->
             <div class="mx-auto mb-12 max-w-2xl text-center">
 
                 <span
-                    class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-xs font-extrabold tracking-widest text-emerald-700">
+                    class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-5 py-2 text-xs font-extrabold tracking-widest text-emerald-700 dark:bg-slate-800 dark:border-slate-600 dark:text-emerald-400">
                     <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                     CONTACT US
                 </span>
 
-                <h2 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+                <h2 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
                     Let's Work
-                    <span class="text-emerald-600">Together.</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">Together.</span>
                 </h2>
 
-                <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-slate-600">
+                <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">
                     Have a project in mind? Share your ideas with us.
                     Let's create something amazing together.
                 </p>
@@ -358,7 +387,7 @@
 
             <!-- CENTERED CONTACT CONTAINER -->
             <div
-                class="mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl shadow-emerald-900/10 lg:grid-cols-2">
+                class="mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl shadow-emerald-900/10 lg:grid-cols-2 dark:bg-slate-900 dark:border-slate-700">
 
                 <!-- LEFT DARK PANEL -->
                 <div
@@ -475,22 +504,22 @@
 
 
                 <!-- RIGHT CONTACT FORM PANEL -->
-                <div class="flex items-center bg-white px-7 py-14 sm:px-10 lg:px-12 lg:py-16">
+                <div class="flex items-center bg-white px-7 py-14 sm:px-10 lg:px-12 lg:py-16 dark:bg-slate-900 ">
 
                     <div class="w-full">
 
                         <!-- FORM INTRO -->
                         <div class="mb-8">
 
-                            <span class="text-xs font-extrabold tracking-widest text-emerald-600">
+                            <span class="text-xs font-extrabold tracking-widest text-emerald-600 dark:text-emerald-400">
                                 SEND A MESSAGE
                             </span>
 
-                            <h3 class="mt-3 text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                            <h3 class="mt-3 text-2xl font-extrabold text-slate-950 sm:text-3xl dark:text-white">
                                 Tell Us About Your Idea.
                             </h3>
 
-                            <p class="mt-3 text-sm leading-6 text-slate-500">
+                            <p class="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-300">
                                 Fill in the details below.
                             </p>
 
@@ -498,20 +527,20 @@
 
 
                         <!-- FORM -->
-                        <form action="#" method="post" class="space-y-6">
+                        <form id="contact-form" action="#" method="post" class="space-y-6" novalidate>
 
                             <!-- NAME -->
                             <div class="group">
 
                                 <label for="contact-name"
-                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600">
+                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600 dark:text-slate-200 dark:group-focus-within:text-emerald-400">
                                     Your Name
                                 </label>
 
                                 <input type="text" id="contact-name" name="name" autocomplete="name"
                                     placeholder="Enter your full name" required
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10">
-
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:bg-slate-800 dark:text-white dark:border-slate-600 dark:placeholder:text-slate-400 dark:focus:bg-slate-800">
+                                <p id="name-error" class="mt-1 text-sm text-red-500" aria-live="polite"></p>
                             </div>
 
 
@@ -519,14 +548,14 @@
                             <div class="group">
 
                                 <label for="contact-email"
-                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600">
+                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600 dark:text-slate-200 dark:group-focus-within:text-emerald-400">
                                     Email Address
                                 </label>
 
                                 <input type="email" id="contact-email" name="email" autocomplete="email"
                                     placeholder="Enter your email address" required
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10">
-
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:bg-slate-800 dark:text-white dark:border-slate-600 dark:placeholder:text-slate-400 dark:focus:bg-slate-800">
+                                <p id="email-error" class="mt-1 text-sm text-red-500" aria-live="polite"></p>
                             </div>
 
 
@@ -534,14 +563,18 @@
                             <div class="group">
 
                                 <label for="contact-message"
-                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600">
+                                    class="mb-2 block text-sm font-bold text-slate-700 transition-colors duration-300 group-focus-within:text-emerald-600 dark:text-slate-200 dark:group-focus-within:text-emerald-400">
                                     Your Message
                                 </label>
 
-                                <textarea id="contact-message" name="message" rows="5"
+                                <textarea id="contact-message" name="message" rows="5" maxlength="200"
                                     placeholder="Tell us about your project..." required
-                                    class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"></textarea>
-
+                                    class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-emerald-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:bg-slate-800 dark:text-white dark:border-slate-600 dark:placeholder:text-slate-400 dark:focus:bg-slate-800"></textarea>
+                                <p id="message-counter"
+                                    class="mt-2 text-right text-sm text-slate-500 dark:text-slate-400">
+                                    0 / 200
+                                </p>
+                                <p id="message-error" class="mt-1 text-sm text-red-500" aria-live="polite"></p>
                             </div>
 
 
@@ -556,6 +589,10 @@
                                 </span>
 
                             </button>
+                            <p id="form-success"
+                                class="hidden mt-4 rounded-xl border border-emerald-500 bg-emerald-500/10 p-4 text-sm font-semibold text-emerald-700 dark:text-emerald-400"
+                                role="status">
+                            </p>
 
                             <p class="text-center text-xs text-slate-400">
                                 Demo form — no backend connected.
@@ -576,6 +613,7 @@
 
 
     </main>
+    <script src="./script.js"></script>
 
 </body>
 
