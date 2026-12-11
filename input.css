@@ -1,1 +1,82 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ANIMATED THEME BUTTON */
+
+.theme-switch {
+    position: relative;
+    width: 86px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50px;
+    border: 1px solid #cbd5e1;
+    background: #edf7ff;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 0;
+    transition: background 0.6s;
+}
+
+.dark .theme-switch {
+    background: #211d46;
+    border-color: #64649c;
+}
+
+/* SLIDING CIRCLE */
+
+.theme-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 2px 6px #0004;
+    overflow: hidden;
+    transition: transform 0.65s ease,
+        background 0.65s;
+}
+
+.dark .theme-thumb {
+    transform: translateX(43px);
+    background: #818cf8;
+}
+
+/* SUN AND MOON ICONS */
+
+.theme-sun,
+.theme-moon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    line-height: 1;
+    transition: opacity 0.4s;
+}
+
+.theme-sun {
+    right: 10px;
+    opacity: 1;
+}
+
+.theme-moon {
+    left: 10px;
+    opacity: 0;
+}
+
+.dark .theme-sun {
+    opacity: 0;
+}
+
+.dark .theme-moon {
+    opacity: 1;
+}
+
+/* FORM VALIDATION ERROR */
+
+.field-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px #ef444418;
+}
