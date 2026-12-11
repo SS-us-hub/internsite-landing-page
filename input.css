@@ -80,3 +80,85 @@
     border-color: #ef4444 !important;
     box-shadow: 0 0 0 3px #ef444418;
 }
+
+
+
+
+
+
+/* PREMIUM NAVBAR HOVER ANIMATION */
+
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #10b981;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: #10b981;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+    width: 100%;
+    left: 0;
+}
+
+/* ACTIVE NAVBAR ON SCROLL */
+
+.nav-link.active {
+    color: #10b981 !important;
+}
+
+.nav-link.active::after {
+    width: 100%;
+    left: 0;
+}
+
+
+
+
+
+/* SCROLL REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* FEATURE CARDS ANIMATION DELAY */
+
+.reveal-delay-1.visible {
+    transition-delay: 0.15s;
+}
+
+.reveal-delay-2.visible {
+    transition-delay: 0.30s;
+}
