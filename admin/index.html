@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | InternSite</title>
+
+    <link rel="stylesheet" href="../output.css">
+    <link rel="stylesheet" href="./admin.css">
+
+    <script>
+        if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+            window.location.replace("./login.html");
+        }
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
+
+    <div class="flex min-h-screen">
+
+        <!-- Admin Sidebar -->
+
+        <aside id="admin-sidebar"
+            class="w-64 shrink-0 border-r border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+
+            <!-- Logo -->
+
+            <h1 class="text-2xl font-bold tracking-tight">
+                Intern<span class="text-emerald-600">Site.</span>
+            </h1>
+
+            <!-- Workspace -->
+
+            <div
+                class="mt-8 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-700 font-bold text-white">
+                    IS
+                </div>
+
+                <div>
+                    <h2 class="text-sm font-bold">Admin Portal</h2>
+
+                    <p class="text-xs text-slate-700 dark:text-slate-300">
+                        Workspace
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Overview Menu -->
+
+            <p class="mt-8 mb-3 text-xs font-bold tracking-widest text-slate-700 dark:text-slate-400">
+                OVERVIEW
+            </p>
+
+            <nav class="space-y-2">
+
+                <button data-page="dashboard" class="admin-menu active">
+                    Dashboard
+                </button>
+
+                <button data-page="analytics" class="admin-menu">
+                    Analytics
+                </button>
+
+            </nav>
+
+            <!-- Management Menu -->
+
+            <p class="mt-8 mb-3 text-xs font-bold tracking-widest text-slate-700 dark:text-slate-400">
+                MANAGEMENT
+            </p>
+
+            <nav class="space-y-2">
+
+                <button data-page="services" class="admin-menu">
+                    Services
+                </button>
+
+                <button data-page="users" class="admin-menu">
+                    Users
+                </button>
+
+                <button data-page="messages" class="admin-menu">
+                    Contact Messages
+                </button>
+
+                <button data-page="login-history" class="admin-menu">
+                    Contact History
+                </button>
+
+                <button data-page="activity-log" class="admin-menu">
+                    Activity Log
+                </button>
+
+            </nav>
+
+            <!-- Workspace Menu -->
+
+            <p class="mt-8 mb-3 text-xs font-bold tracking-widest text-slate-700 dark:text-slate-400">
+                WORKSPACE
+            </p>
+
+            <nav class="space-y-2">
+
+                <a href="../index.html" target="_blank" rel="noopener" class="admin-menu block">
+                    Website Preview
+                </a>
+
+                <button data-page="profile" class="admin-menu">
+                    My Profile
+                </button>
+
+            </nav>
+
+            <hr class="my-6 border-slate-200 dark:border-slate-700">
+
+            <!-- Logout -->
+
+            <button id="admin-logout"
+                class="w-full rounded-lg px-4 py-3 text-left font-semibold text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- Right Side -->
+
+        <div class="min-w-0 flex-1">
+
+            <!-- Header -->
+
+            <header
+                class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-slate-900">
+
+
+
+
+                <!-- Mobile Menu Button -->
+
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation"
+                    aria-controls="admin-sidebar" aria-expanded="false">
+
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+
+                        <path d="M4 6h16"></path>
+                        <path d="M4 12h16"></path>
+                        <path d="M4 18h16"></path>
+
+                    </svg>
+
+                </button>
+
+
+
+
+
+
+                <div>
+
+                    <h2 id="page-title" class="text-lg font-bold">
+                        Dashboard
+                    </h2>
+
+                    <p class="text-sm text-slate-700 dark:text-slate-300">
+                        Workspace / Admin
+                    </p>
+
+                </div>
+
+
+                <div class="flex items-center gap-4">
+
+                    <!-- Theme Button -->
+
+                    <button id="theme-toggle" type="button" aria-label="Switch theme"
+                        class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 text-xl dark:border-slate-700">
+                        ☾
+                    </button>
+
+                    <!-- Admin Avatar -->
+
+                    <div
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                        A
+                    </div>
+
+                    <!-- Admin Information -->
+
+                    <div>
+
+                        <h3 id="admin-name" class="text-sm font-bold">
+                            Administrator
+                        </h3>
+
+                        <p class="text-xs text-slate-700 dark:text-slate-300">
+                            Administrator
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+
+            <main class="p-8">
+
+                <div id="dashboard-content" class="admin-page">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        WORKSPACE OVERVIEW
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Dashboard
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Monitor and manage your website.
+                    </p>
+
+
+                    <!-- Welcome Banner -->
+
+                    <section class="dashboard-banner mt-6">
+
+                        <p class="text-xs font-bold tracking-widest text-emerald-200">
+                            ADMIN WORKSPACE
+                        </p>
+
+                        <h2 class="mt-3 text-3xl font-bold text-white">
+                            Welcome back, Admin.
+                        </h2>
+
+                        <p class="mt-3 text-sm leading-relaxed text-emerald-100">
+                            Your services, registered users and customer
+                            inquiries. Everything in one place.
+                        </p>
+
+
+                        <button data-target="services"
+                            class="mt-5 rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-600">
+
+                            Manage Services →
+
+                        </button>
+
+
+                    </section>
+
+
+                    <!-- Statistics Cards -->
+
+                    <section class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+
+                        <!-- Registered Users -->
+
+                        <div class="dashboard-stat">
+
+                            <div class="stat-icon">♙</div>
+
+                            <h3 id="total-users" class="mt-4 text-3xl font-bold">
+                                0
+                            </h3>
+
+                            <p class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                Website Users
+                            </p>
+
+                        </div>
+
+
+                        <!-- Published Services -->
+
+                        <div class="dashboard-stat">
+
+                            <div class="stat-icon">◇</div>
+
+                            <h3 id="total-services" class="mt-4 text-3xl font-bold">
+                                0
+                            </h3>
+
+                            <p class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                Published Services
+                            </p>
+
+                        </div>
+
+
+                        <!-- Total Messages -->
+
+                        <div class="dashboard-stat">
+
+                            <div class="stat-icon">✉</div>
+
+                            <h3 id="total-messages" class="mt-4 text-3xl font-bold">
+                                0
+                            </h3>
+
+                            <p class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                Total Messages
+                            </p>
+
+                        </div>
+
+
+                        <!-- Unread Messages -->
+
+                        <div class="dashboard-stat">
+
+                            <div class="stat-icon">◷</div>
+
+                            <h3 id="unread-messages" class="mt-4 text-3xl font-bold">
+                                0
+                            </h3>
+
+                            <p class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                                Unread Messages
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+
+
+                    <!-- Dashboard Analytics -->
+
+                    <section class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-5">
+
+                        <!-- Login Activity Chart -->
+
+                        <div class="analytics-card lg:col-span-3">
+
+                            <div class="flex items-center justify-between">
+
+                                <h3 class="text-lg font-bold">
+                                    Contact Submissions
+                                </h3>
+
+                                <span class="text-sm text-slate-700 dark:text-slate-300">
+                                    Last 7 Days
+                                </span>
+
+                            </div>
+
+                            <div class="analytics-chart-scroll">
+
+                                <div id="login-chart" class="analytics-bar-chart">
+                                </div>
+
+                            </div>
+
+                            <div id="chart-days" class="hidden"></div>
+
+                        </div>
+
+
+                        <!-- User Distribution Chart -->
+
+                        <div class="analytics-card lg:col-span-2">
+
+                            <h3 class="text-lg font-bold">
+                                User Distribution
+                            </h3>
+
+                            <div id="user-chart" class="user-chart">
+
+                                <div class="chart-center">
+
+                                    <h3 id="chart-total-users" class="text-3xl font-bold">
+                                        0
+                                    </h3>
+
+                                    <p class="text-sm text-slate-700 dark:text-slate-300">
+                                        Total Users
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="mt-6 space-y-3">
+
+                                <div class="flex items-center justify-between">
+
+                                    <div class="flex items-center gap-2">
+
+                                        <span class="h-3 w-3 rounded-full bg-emerald-500"></span>
+
+                                        <span>First-time Users</span>
+
+                                    </div>
+
+                                    <strong id="chart-active-users">0</strong>
+
+                                </div>
+
+
+                                <div class="flex items-center justify-between">
+
+                                    <div class="flex items-center gap-2">
+
+                                        <span class="h-3 w-3 rounded-full bg-slate-400"></span>
+
+                                        <span>Returning Users</span>
+
+                                    </div>
+
+                                    <strong id="chart-inactive-users">0</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- Recent Inquiries -->
+
+                    <section class="dashboard-panel mt-6">
+
+                        <div class="flex items-center justify-between gap-4">
+
+                            <h2 class="text-xl font-bold">
+                                Recent Inquiries
+                            </h2>
+
+                            <button data-target="messages" class="quick-btn">
+
+                                View Inbox →
+
+                            </button>
+
+                        </div>
+
+                        <!-- Dynamic Contact Messages -->
+
+                        <div id="recent-inquiries" class="mt-5">
+                        </div>
+
+                    </section>
+
+
+                    <!-- Quick Management -->
+
+                    <section class="dashboard-panel mt-6">
+
+                        <h2 class="text-xl font-bold">
+                            Quick Management
+                        </h2>
+
+                        <!-- Services -->
+
+                        <div class="management-row">
+
+                            <div>
+
+                                <h3 class="font-semibold">Services</h3>
+
+                                <p id="quick-services" class="management-description">
+                                    0 records
+                                </p>
+
+                            </div>
+
+                            <button data-target="services" class="quick-btn">
+
+                                Manage →
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Users -->
+
+                        <div class="management-row">
+
+                            <div>
+
+                                <h3 class="font-semibold">Users</h3>
+
+                                <p id="quick-users" class="management-description">
+                                    0 records
+                                </p>
+
+                            </div>
+
+                            <button data-target="users" class="quick-btn">
+
+                                Manage →
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Contact Messages -->
+
+                        <div class="management-row">
+
+                            <div>
+
+                                <h3 class="font-semibold">Contact Messages</h3>
+
+                                <p id="quick-messages" class="management-description">
+                                    0 records
+                                </p>
+
+                            </div>
+
+                            <button data-target="messages" class="quick-btn">
+
+                                Manage →
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+
+
+                </div>
+
+
+
+
+
+                <!-- Analytics Page -->
+
+                <div id="analytics-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        OVERVIEW
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Analytics
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Monitor website performance and user engagement.
+                    </p>
+
+
+                    <!-- Date Filter -->
+
+                    <div class="analytics-toolbar">
+
+                        <select id="analytics-period" class="service-input">
+
+                            <option value="7">Last 7 Days</option>
+
+                            <option value="30">Last 30 Days</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Statistics -->
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+                        <div class="dashboard-stat">
+
+                            <p>Unique Users</p>
+
+                            <h3 id="analytics-users" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Contact Submissions</p>
+
+                            <h3 id="analytics-submissions" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Published Services</p>
+
+                            <h3 id="analytics-services" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Returning Users</p>
+
+                            <h3 id="analytics-returning" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submission Chart -->
+
+                    <div class="dashboard-panel mt-6">
+
+                        <h3 class="text-xl font-bold">
+                            Contact Submission Trends
+                        </h3>
+
+                        <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                            Daily website contact submissions.
+                        </p>
+
+                        <div class="analytics-chart-scroll">
+
+                            <div id="analytics-bar-chart" class="analytics-bar-chart">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Donut Charts -->
+
+                    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+                        <!-- Messages Chart -->
+
+                        <div class="dashboard-panel">
+
+                            <h3 class="text-xl font-bold">
+                                Message Status
+                            </h3>
+
+                            <div id="analytics-message-donut" class="analytics-donut">
+
+                                <div class="analytics-donut-center">
+
+                                    <h3 id="analytics-message-total">0</h3>
+
+                                    <p>Messages</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="analytics-legend">
+
+                                <span>
+                                    <i class="analytics-dot green"></i>
+                                    Read
+                                </span>
+
+                                <strong id="analytics-read">0</strong>
+
+                            </div>
+
+                            <div class="analytics-legend">
+
+                                <span>
+                                    <i class="analytics-dot amber"></i>
+                                    Unread
+                                </span>
+
+                                <strong id="analytics-unread">0</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Services Chart -->
+
+                        <div class="dashboard-panel">
+
+                            <h3 class="text-xl font-bold">
+                                Services Overview
+                            </h3>
+
+                            <div id="analytics-service-donut" class="analytics-donut">
+
+                                <div class="analytics-donut-center">
+
+                                    <h3 id="analytics-service-total">0</h3>
+
+                                    <p>Services</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="analytics-legend">
+
+                                <span>
+                                    <i class="analytics-dot green"></i>
+                                    Published
+                                </span>
+
+                                <strong id="analytics-published">0</strong>
+
+                            </div>
+
+                            <div class="analytics-legend">
+
+                                <span>
+                                    <i class="analytics-dot slate"></i>
+                                    Draft
+                                </span>
+
+                                <strong id="analytics-drafts">0</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Services Page -->
+
+                <div id="services-content" class="admin-page hidden">
+
+                    <!-- Page Heading -->
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+
+                        <div>
+
+                            <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                                MANAGEMENT
+                            </p>
+
+                            <h2 class="mt-2 text-3xl font-bold">
+                                Services
+                            </h2>
+
+                            <p class="mt-2 text-slate-700 dark:text-slate-300">
+                                Manage services displayed on your website.
+                            </p>
+
+                        </div>
+
+                        <button id="add-service-btn" type="button"
+                            class="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">
+
+                            + Add Service
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Service Statistics -->
+
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                        <div class="dashboard-stat">
+
+                            <p class="text-sm text-slate-700 dark:text-slate-300">
+                                Total Services
+                            </p>
+
+                            <h3 id="service-total" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+
+                        <div class="dashboard-stat">
+
+                            <p class="text-sm text-slate-700 dark:text-slate-300">
+                                Published Services
+                            </p>
+
+                            <h3 id="service-published"
+                                class="mt-3 text-3xl font-bold text-emerald-700 dark:text-emerald-400">
+                                0
+                            </h3>
+
+                        </div>
+
+
+                        <div class="dashboard-stat">
+
+                            <p class="text-sm text-slate-700 dark:text-slate-300">
+                                Draft Services
+                            </p>
+
+                            <h3 id="service-drafts" class="mt-3 text-3xl font-bold text-amber-700 dark:text-amber-400">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Search and Filter -->
+
+                    <div class="mt-6 flex flex-wrap gap-4">
+
+                        <input id="service-search" type="search" placeholder="Search services..."
+                            class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400">
+
+                        <select id="service-filter"
+                            class="rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+
+                            <option value="All">All Services</option>
+
+                            <option value="Published">Published</option>
+
+                            <option value="Draft">Draft</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Dynamic Services Cards -->
+
+                    <div id="services-list" class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+
+                    </div>
+
+
+                    <!-- Empty State -->
+
+                    <div id="services-empty" class="dashboard-panel mt-6 text-center">
+
+                        <h3 class="text-xl font-bold">
+                            No Services Found
+                        </h3>
+
+                        <p class="mt-2 text-slate-700 dark:text-slate-300">
+                            Add your first service to get started.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+
+
+                <!-- Users Management Page -->
+
+                <div id="users-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        MANAGEMENT
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Users
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Manage users who contacted your website.
+                    </p>
+
+                    <!-- Statistics -->
+
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                        <div class="dashboard-stat">
+                            <p>Total Users</p>
+                            <h3 id="users-total" class="mt-3 text-3xl font-bold">0</h3>
+                        </div>
+
+                        <div class="dashboard-stat">
+                            <p>Total Messages</p>
+                            <h3 id="users-messages" class="mt-3 text-3xl font-bold text-emerald-600">0</h3>
+                        </div>
+
+                        <div class="dashboard-stat">
+                            <p>Returning Users</p>
+                            <h3 id="users-returning" class="mt-3 text-3xl font-bold text-emerald-600">0</h3>
+                        </div>
+
+                    </div>
+
+                    <!-- Search -->
+
+                    <input id="user-search" type="search" placeholder="Search name or email..."
+                        class="service-input mt-6">
+
+                    <!-- Users Table -->
+
+                    <div class="dashboard-panel mt-6">
+
+                        <h3 class="text-xl font-bold">
+                            Website Users
+                        </h3>
+
+                        <div class="mt-5 overflow-x-auto">
+
+                            <table class="w-full text-left text-sm">
+
+                                <thead>
+
+                                    <tr class="border-b border-slate-200 dark:border-slate-700">
+
+                                        <th class="p-4">#</th>
+                                        <th class="p-4">Full Name</th>
+                                        <th class="p-4">Email Address</th>
+                                        <th class="p-4">Messages</th>
+                                        <th class="p-4">Last Contact</th>
+                                        <th class="p-4">Actions</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="users-list"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="users-empty" class="py-12 text-center">
+                            No users found.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+
+
+                <!-- Contact Messages Management -->
+
+                <div id="messages-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        MANAGEMENT
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Contact Messages
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Manage inquiries received from your website.
+                    </p>
+
+
+                    <!-- Statistics -->
+
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                        <div class="dashboard-stat">
+
+                            <p>Total Messages</p>
+
+                            <h3 id="messages-total" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Unread Messages</p>
+
+                            <h3 id="messages-unread" class="mt-3 text-3xl font-bold text-amber-500">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Read Messages</p>
+
+                            <h3 id="messages-read" class="mt-3 text-3xl font-bold text-emerald-600">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Search and Filter -->
+
+                    <div class="mt-6 flex flex-wrap gap-4">
+
+                        <input id="message-search" type="search" placeholder="Search messages..."
+                            class="message-search-input">
+
+                        <select id="message-filter" class="message-filter-input">
+
+                            <option value="All">All Messages</option>
+
+                            <option value="Unread">Unread</option>
+
+                            <option value="Read">Read</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Messages List -->
+
+                    <div id="messages-list" class="mt-6 space-y-4"></div>
+
+
+                    <!-- Empty State -->
+
+                    <div id="messages-empty" class="dashboard-panel mt-6 py-12 text-center">
+
+                        <h3 class="text-xl font-bold">
+                            No Messages Found
+                        </h3>
+
+                        <p class="mt-2 text-slate-700 dark:text-slate-300">
+                            Website contact messages will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Contact History Page -->
+
+                <div id="login-history-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        MANAGEMENT
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Contact History
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Track all website contact submissions.
+                    </p>
+
+
+                    <!-- History Statistics -->
+
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+                        <div class="dashboard-stat">
+
+                            <p>Total Submissions</p>
+
+                            <h3 id="contact-history-total" class="mt-3 text-3xl font-bold">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Today's Submissions</p>
+
+                            <h3 id="contact-history-today" class="mt-3 text-3xl font-bold text-emerald-600">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-stat">
+
+                            <p>Unique Users</p>
+
+                            <h3 id="contact-history-users" class="mt-3 text-3xl font-bold text-emerald-600">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Search and Date Filter -->
+
+                    <div class="history-toolbar mt-6">
+
+                        <input id="contact-history-search" type="search" placeholder="Search name or email..."
+                            class="history-search-input">
+
+                        <select id="contact-history-filter" class="history-filter-input">
+
+                            <option value="All">All Dates</option>
+
+                            <option value="Today">Today</option>
+
+                            <option value="Yesterday">Yesterday</option>
+
+                            <option value="Last7Days">Last 7 Days</option>
+
+                            <option value="Last30Days">Last 30 Days</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- History Table -->
+
+                    <div class="dashboard-panel mt-6">
+
+                        <h3 class="text-xl font-bold">
+                            Submission History
+                        </h3>
+
+                        <div class="mt-5 overflow-x-auto">
+
+                            <table class="history-table w-full text-left text-sm">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th class="p-4">#</th>
+
+                                        <th class="p-4">User Details</th>
+
+                                        <th class="p-4">Date</th>
+
+                                        <th class="p-4">Time</th>
+
+                                        <th class="p-4">Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="contact-history-list"></tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- Empty State -->
+
+                        <div id="contact-history-empty" class="py-12 text-center">
+
+                            <h3 class="text-xl font-bold">
+                                No Contact History
+                            </h3>
+
+                            <p class="mt-2 text-slate-700 dark:text-slate-300">
+                                Website submissions will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Activity Log Page -->
+
+                <div id="activity-log-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        MANAGEMENT
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        Activity Log
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        Monitor administration activities.
+                    </p>
+
+                    <div class="dashboard-stat mt-6">
+
+                        <p>Total Activities</p>
+
+                        <h3 id="activity-total" class="mt-3 text-3xl font-bold">
+                            0
+                        </h3>
+
+                    </div>
+
+                    <div class="dashboard-panel mt-6">
+
+                        <h3 class="text-xl font-bold">
+                            Recent Activities
+                        </h3>
+
+                        <div id="activity-list" class="mt-5"></div>
+
+                        <p id="activity-empty" class="mt-5 text-slate-700 dark:text-slate-300">
+
+                            No activities recorded yet.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- My Profile Page -->
+
+                <div id="profile-content" class="admin-page hidden">
+
+                    <p class="text-xs font-bold tracking-widest text-emerald-800 dark:text-emerald-400">
+                        ACCOUNT SETTINGS
+                    </p>
+
+                    <h2 class="mt-2 text-3xl font-bold">
+                        My Profile
+                    </h2>
+
+                    <p class="mt-2 text-slate-700 dark:text-slate-300">
+                        View your administrator information.
+                    </p>
+
+
+                    <!-- Profile Card -->
+
+                    <div class="profile-card mt-6">
+
+                        <div class="profile-cover"></div>
+
+                        <div class="p-6">
+
+                            <div class="flex items-center gap-4">
+
+                                <div id="profile-avatar" class="profile-avatar">
+                                    A
+                                </div>
+
+                                <div>
+
+                                    <h2 id="profile-name" class="text-2xl font-bold">
+                                        —
+                                    </h2>
+
+                                    <p id="profile-email" class="profile-label">
+                                        —
+                                    </p>
+
+                                    <p class="mt-2 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
+                                        Administrator Account
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <hr class="my-6 border-slate-200 dark:border-slate-700">
+
+                            <h3 class="mb-5 text-xl font-bold">
+                                Account Information
+                            </h3>
+
+
+                            <!-- Admin Details -->
+
+                            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Admin ID</p>
+
+                                    <h3 id="profile-id">—</h3>
+
+                                </div>
+
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Full Name</p>
+
+                                    <h3 id="profile-fullname">—</h3>
+
+                                </div>
+
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Email Address</p>
+
+                                    <h3 id="profile-email-address">—</h3>
+
+                                </div>
+
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Account Role</p>
+
+                                    <h3 id="profile-role">—</h3>
+
+                                </div>
+
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Last Login</p>
+
+                                    <h3 id="profile-login-time">—</h3>
+
+                                </div>
+
+
+                                <div class="profile-info">
+
+                                    <p class="profile-label">Session Status</p>
+
+                                    <h3 id="profile-status">—</h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </main>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- Add Service Modal -->
+
+    <div id="service-modal" class="service-modal hidden">
+
+        <div class="service-modal-box">
+
+            <!-- Modal Header -->
+
+            <div class="flex items-center justify-between gap-4">
+
+                <div>
+
+
+                    <h2 id="service-modal-title" class="text-2xl font-bold">
+                        Add New Service
+                    </h2>
+
+
+
+                    <p id="service-modal-description" class="mt-2 text-sm text-slate-700 dark:text-slate-300">
+
+                        Create a new service for your website.
+
+                    </p>
+
+
+                </div>
+
+                <button id="close-service-modal" type="button" class="quick-btn" aria-label="Close modal">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+            <hr class="my-5 border-slate-200 dark:border-slate-700">
+
+
+            <!-- Service Form -->
+
+            <form id="service-form" class="space-y-5">
+
+                <!-- Service Title -->
+
+                <div>
+
+                    <label for="service-name" class="service-label">
+                        Service Title *
+                    </label>
+
+                    <input id="service-name" type="text" placeholder="e.g. Web Development" class="service-input"
+                        required>
+
+                </div>
+
+
+                <!-- Service Description -->
+
+                <div>
+
+                    <label for="service-description" class="service-label">
+                        Description *
+                    </label>
+
+                    <textarea id="service-description" rows="4" placeholder="Describe your service..."
+                        class="service-input" required></textarea>
+
+                </div>
+
+
+                <!-- Service Status -->
+
+                <div>
+
+                    <label for="service-status" class="service-label">
+                        Service Status
+                    </label>
+
+                    <select id="service-status" class="service-input">
+
+                        <option value="Published">
+                            Published - Visible on website
+                        </option>
+
+                        <option value="Draft">
+                            Draft - Hidden from website
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <p id="service-error" class="text-sm text-red-700 dark:text-red-400" role="alert">
+                </p>
+
+
+                <!-- Modal Buttons -->
+
+                <div class="flex justify-end gap-3">
+
+                    <button id="cancel-service-modal" type="button" class="quick-btn">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button id="save-service-btn" type="submit"
+                        class="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800">
+
+                        Save Service
+
+                    </button>
+
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- Delete Service Confirmation Modal -->
+
+    <div id="delete-service-modal" class="service-modal hidden">
+
+        <div class="service-modal-box delete-modal-box" role="dialog" aria-modal="true"
+            aria-labelledby="delete-modal-title">
+
+            <!-- Modal Header -->
+
+            <div class="flex items-center justify-between">
+
+                <div class="delete-modal-icon">
+                    &#128465;
+                </div>
+
+                <button id="close-delete-modal" type="button" aria-label="Close confirmation" class="quick-btn">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+            <!-- Modal Content -->
+
+            <h2 id="delete-modal-title" class="mt-5 text-2xl font-bold">
+
+                Delete Service?
+
+            </h2>
+
+            <p class="mt-3 text-slate-700 dark:text-slate-300">
+
+                Are you sure you want to delete
+
+                <strong id="delete-service-name"></strong>?
+
+            </p>
+
+            <p class="mt-3 text-sm text-slate-700 dark:text-slate-300">
+
+                This action cannot be undone.
+                The service will be permanently removed.
+
+            </p>
+
+            <hr class="my-6 border-slate-200 dark:border-slate-700">
+
+
+            <!-- Action Buttons -->
+
+            <div class="flex justify-end gap-3">
+
+                <button id="cancel-delete-service" type="button" class="quick-btn">
+
+                    Cancel
+
+                </button>
+
+                <button id="confirm-delete-service" type="button" class="confirm-delete-btn">
+
+                    Delete Service
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- View Service Details Modal -->
+
+    <div id="view-service-modal" class="service-modal hidden">
+
+        <div class="service-modal-box" role="dialog" aria-modal="true" aria-labelledby="view-service-heading">
+
+            <div class="flex items-center justify-between">
+
+                <h2 id="view-service-heading" class="text-2xl font-bold">
+                    Service Details
+                </h2>
+
+                <button id="close-view-service" type="button" class="quick-btn" aria-label="Close details">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="mt-6 grid gap-4">
+
+                <div class="profile-info">
+                    <p class="profile-label">Service ID</p>
+                    <h3 id="view-service-id"></h3>
+                </div>
+
+                <div class="profile-info">
+                    <p class="profile-label">Service Title</p>
+                    <h3 id="view-service-name"></h3>
+                </div>
+
+                <div class="profile-info">
+                    <p class="profile-label">Description</p>
+                    <h3 id="view-service-description"></h3>
+                </div>
+
+                <div class="profile-info">
+                    <p class="profile-label">Status</p>
+                    <h3 id="view-service-status"></h3>
+                </div>
+
+                <div class="profile-info">
+                    <p class="profile-label">Created At</p>
+                    <h3 id="view-service-created"></h3>
+                </div>
+
+                <div class="profile-info">
+                    <p class="profile-label">Last Updated</p>
+                    <h3 id="view-service-updated"></h3>
+                </div>
+
+            </div>
+
+            <div class="mt-6 flex justify-end">
+
+                <button id="cancel-view-service" type="button" class="quick-btn">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- View Contact Message Modal -->
+
+    <div id="contact-message-modal" class="service-modal hidden">
+
+        <div class="service-modal-box" role="dialog" aria-modal="true" aria-labelledby="contact-modal-heading">
+
+            <div class="flex items-center justify-between">
+
+                <h2 id="contact-modal-heading" class="text-2xl font-bold">
+                    Message Details
+                </h2>
+
+                <button id="close-contact-modal" type="button" class="quick-btn" aria-label="Close">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="mt-6 space-y-4">
+
+                <div class="contact-message-detail">
+                    <p>Sender Name</p>
+                    <h3 id="contact-view-name"></h3>
+                </div>
+
+                <div class="contact-message-detail">
+                    <p>Email Address</p>
+                    <h3 id="contact-view-email"></h3>
+                </div>
+
+                <div class="contact-message-detail">
+                    <p>Received At</p>
+                    <h3 id="contact-view-date"></h3>
+                </div>
+
+                <div class="contact-message-detail">
+                    <p>Message</p>
+                    <h3 id="contact-view-message" class="whitespace-pre-wrap"></h3>
+                </div>
+
+            </div>
+
+            <div class="mt-6 flex justify-end">
+
+                <button id="cancel-contact-modal" type="button" class="quick-btn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Delete Contact Message Modal -->
+
+    <div id="contact-delete-modal" class="service-modal hidden">
+
+        <div class="service-modal-box" role="dialog" aria-modal="true" aria-labelledby="contact-delete-heading">
+
+            <div class="flex items-center justify-between">
+
+                <h2 id="contact-delete-heading" class="text-2xl font-bold">
+                    Delete Message?
+                </h2>
+
+                <button id="close-contact-delete" type="button" class="quick-btn" aria-label="Close">
+                    ✕
+                </button>
+
+            </div>
+
+            <p class="mt-5 text-slate-700 dark:text-slate-300">
+
+                Are you sure you want to delete the message from
+
+                <strong id="contact-delete-name"></strong>?
+
+                This action cannot be undone.
+
+            </p>
+
+            <div class="mt-6 flex justify-end gap-3">
+
+                <button id="cancel-contact-delete" type="button" class="quick-btn">
+                    Cancel
+                </button>
+
+                <button id="confirm-contact-delete" type="button" class="confirm-delete-btn">
+                    Delete Message
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+
+    <div id="mobile-sidebar-overlay" class="mobile-sidebar-overlay" aria-hidden="true">
+    </div>
+
+
+    <script src="./admin.js"></script>
+
+
+</body>
+
+</html>
