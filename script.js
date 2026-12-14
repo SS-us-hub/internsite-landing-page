@@ -182,28 +182,132 @@ contactForm.addEventListener("submit", function (event) {
         };
 
 
-        const savedData = localStorage.getItem("contactSubmissions");
+        // Get existing messages
 
-        const previousData = JSON.parse(savedData);
+        const savedData = JSON.parse(
+            localStorage.getItem("contactSubmissions") || "[]"
+        );
 
-        let submissions = [];
+        const submissions = Array.isArray(savedData)
+            ? savedData
+            : savedData ? [savedData] : [];
 
-        if (Array.isArray(previousData)) {
-            submissions = previousData;
-        } else if (previousData !== null) {
-            submissions = [previousData];
+
+        // Get existing users
+
+        const users = JSON.parse(
+            localStorage.getItem("users") || "[]"
+        );
+
+        const email = formData.email.trim().toLowerCase();
+
+        const contactTime = new Date().toISOString();
+
+
+        // Find existing user
+
+        let user = users.find(function (item) {
+            return item.email.toLowerCase() === email;
+        });
+
+
+        // Update existing user
+
+        if (user) {
+
+            user.lastContact = contactTime;
+
+            user.totalMessages =
+                (Number(user.totalMessages) || 0) + 1;
+
+        } else {
+
+            // Create new user
+
+            user = {
+                id: crypto.randomUUID(),
+                name: formData.name,
+                email: email,
+                createdAt: contactTime,
+                lastContact: contactTime,
+                totalMessages: 1
+            };
+
+            users.push(user);
+
         }
 
-        submissions.push(formData);
-
-        const jsonData = JSON.stringify(submissions);
-
-        localStorage.setItem("contactSubmissions", jsonData);
 
 
+        // Create contact message
+
+        const newContactMessage = {
+
+            id: crypto.randomUUID(),
+            userId: user.id,
+            name: formData.name,
+            email: email,
+            message: formData.message,
+            createdAt: contactTime,
+            status: "Unread"
+
+        };
 
 
-        formSuccess.textContent = "Form validation successful!";
+        // Save contact message
+
+        submissions.push(newContactMessage);
+
+
+        // Get contact history
+
+        const contactHistory = JSON.parse(
+            localStorage.getItem("contactHistory") || "[]"
+        );
+
+
+        // Save submission history
+
+        contactHistory.push({
+
+            id: newContactMessage.id,
+            userId: user.id,
+            name: formData.name,
+            email: email,
+            createdAt: contactTime,
+            status: "Submitted"
+
+        });
+
+
+        // Save history in LocalStorage
+
+        localStorage.setItem(
+            "contactHistory",
+            JSON.stringify(contactHistory)
+        );
+
+
+
+        // Save users
+
+        localStorage.setItem(
+            "users",
+            JSON.stringify(users)
+        );
+
+
+        // Save messages
+
+        localStorage.setItem(
+            "contactSubmissions",
+            JSON.stringify(submissions)
+        );
+
+
+
+
+        formSuccess.textContent = "Your message has been saved successfully!";
 
         formSuccess.classList.remove("hidden");
 
@@ -358,3 +462,219 @@ revealElements.forEach(function (element) {
     revealObserver.observe(element);
 
 });
+
+
+
+
+// =====================================
+// WEBSITE SERVICES SYNCHRONIZATION
+// =====================================
+
+const websiteServicesList =
+    document.getElementById("website-services-list");
+
+
+if (websiteServicesList) {
+
+    // Preserve Original Card Designs
+
+    const originalCards = new Map();
+
+    websiteServicesList
+        .querySelectorAll("[data-service-card]")
+        .forEach(function (card) {
+
+            originalCards.set(
+                card.dataset.serviceId,
+                card
+            );
+
+        });
+
+
+    // Template for Newly Created Services
+
+    const newServiceTemplate = originalCards
+        .get("original-clean-code")
+        ?.cloneNode(true);
+
+
+    // Render Website Services
+
+    function renderWebsiteServices() {
+
+        let services;
+
+        try {
+
+            // Wait for Original Services Import
+
+            if (
+                localStorage.getItem(
+                    "originalServicesImported"
+                ) !== "true"
+            ) {
+                return;
+            }
+
+
+            services = JSON.parse(
+                localStorage.getItem("services") || "[]"
+            );
+
+            if (!Array.isArray(services)) {
+                return;
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load services.",
+                error
+            );
+
+            return;
+
+        }
+
+
+        // Only Published Services
+
+        const publishedServices = services.filter(
+            function (service) {
+
+                return service.status === "Published";
+
+            }
+        );
+
+
+        // Prepare Updated Website Cards
+
+        const fragment =
+            document.createDocumentFragment();
+
+
+        publishedServices.forEach(
+            function (service, index) {
+
+                // Find Original Card
+
+                let card = originalCards.get(service.id);
+
+
+                // Create Card for New Service
+
+                if (!card) {
+
+                    if (!newServiceTemplate) {
+                        return;
+                    }
+
+                    card = newServiceTemplate.cloneNode(true);
+
+                    card.dataset.serviceId = String(service.id);
+
+
+                    // Ensure Dynamic Card is Visible
+
+                    card.classList.remove(
+                        "reveal",
+                        "reveal-delay-1",
+                        "reveal-delay-2"
+                    );
+
+                }
+
+
+                // Find Card Text Elements
+
+                const textContainer =
+                    card.querySelector(".mt-auto");
+
+                const title =
+                    textContainer.querySelector("h3");
+
+                const paragraphs =
+                    textContainer.querySelectorAll("p");
+
+                const category = paragraphs[0];
+
+                const description = paragraphs[1];
+
+
+                // Update Service Title
+
+                title.textContent = service.name;
+
+
+                // Update Service Description
+
+                description.textContent =
+                    service.description;
+
+
+                // Update Service Category
+
+                const number =
+                    String(index + 1).padStart(2, "0");
+
+                category.textContent =
+                    number + " / " +
+                    (service.category || "SERVICES");
+
+
+                // Add Card
+
+                fragment.appendChild(card);
+
+            }
+        );
+
+
+        // Empty State
+
+        if (publishedServices.length === 0) {
+
+            const message = document.createElement("p");
+
+            message.className =
+                "col-span-full py-8 text-center text-slate-700 dark:text-slate-300";
+
+            message.textContent =
+                "No services available at the moment.";
+
+            fragment.appendChild(message);
+
+        }
+
+
+        // Display Updated Services
+
+        websiteServicesList.replaceChildren(fragment);
+
+    }
+
+
+    // Display Services on Page Load
+
+    renderWebsiteServices();
+
+
+    // Detect Admin Panel Changes
+
+    window.addEventListener("storage", function (event) {
+
+        if (
+            event.key === "services" ||
+            event.key === "originalServicesImported" ||
+            event.key === null
+        ) {
+
+            renderWebsiteServices();
+
+        }
+
+    });
+
+}
